@@ -1,0 +1,46 @@
+RFM Calculation Notes PUSL2076 - Data Programming in R Member 2 - RFM
+Feature Engineering
+
+1.  Input Dataset The RFM table was generated using the cleaned retail
+    dataset prepared by Member 1. Input file: retail_cleaned.csv Number
+    of transaction rows: 386,252 Number of unique customers: 4,333
+
+2.  Reference Date Reference date: 10 December 2011 The latest
+    transaction date in the cleaned dataset was 9 December 2011. The
+    reference date was set to one day after the latest transaction date
+    so that Recency could be calculated consistently for every customer.
+
+3.  RFM Measures CustomerID: A unique identifier for each customer. It
+    is used to group transactions belonging to the same customer.
+
+Recency: The number of days between the reference date and the
+customer’s latest purchase date. Unit: days. Formula: Reference Date -
+Latest Purchase Date.
+
+Frequency: The number of distinct invoices (InvoiceNo) for each
+customer. Unit: invoice count. Each invoice is counted once per
+customer, rather than counting individual product rows.
+
+Monetary: The sum of the Total values for each customer. Unit: dataset
+currency (the currency is not specified in the supplied dataset).
+Formula: Sum of Total for each customer.
+
+4.  Output Output file: customer_rfm.csv Number of rows: 4,333 Each row
+    represents one customer. Columns: CustomerID, Recency, Frequency,
+    Monetary.
+
+5.  Data Checks The cleaned input dataset contained 386,252 rows and 9
+    columns. The checks found:
+
+-   Missing values in the input dataset: 0.
+-   Rows with negative Quantity values: 0.
+-   Rows with negative Total values: 0.
+-   Missing values in the RFM output: 0.
+-   Customers with negative Recency: 0.
+-   Duplicate CustomerID values in the RFM output: 0.
+
+No rows were excluded during the RFM calculation. The RFM values were
+calculated from the cleaned dataset supplied by Member 1.
+
+6.  Handover The customer_rfm.csv file and this explanation are provided
+    to Member 4 for customer segmentation using K-means.
