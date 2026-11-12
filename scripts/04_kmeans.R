@@ -501,9 +501,11 @@ print(log_k3_summary)
 # ============================================================
 
 # Create output folder
-dir.create("Member4_Final_Output",
-           showWarnings = FALSE)
-
+dir.create(
+  "outputs/Member4_Final_Output",
+  recursive = TRUE,
+  showWarnings = FALSE
+)
 # ------------------------------------------------------------
 # 1. Final customer cluster assignments
 # ------------------------------------------------------------
@@ -514,7 +516,7 @@ final_customer_segments$Cluster <- kmeans_log_3$cluster
 
 write.csv(
   final_customer_segments,
-  "Member4_Final_Output/Final_Customer_Segments.csv",
+  "outputs/Member4_Final_Output/Final_Customer_Segments.csv",
   row.names = FALSE
 )
 
@@ -537,7 +539,7 @@ print(final_cluster_profiles)
 
 write.csv(
   final_cluster_profiles,
-  "Member4_Final_Output/Final_Cluster_Profiles.csv",
+  "outputs/Member4_Final_Output/Final_Cluster_Profiles.csv",
   row.names = FALSE
 )
 
@@ -565,7 +567,7 @@ print(final_cluster_counts)
 
 write.csv(
   final_cluster_counts,
-  "Member4_Final_Output/Final_Cluster_Counts.csv",
+  "outputs/Member4_Final_Output/Final_Cluster_Counts.csv",
   row.names = FALSE
 )
 
@@ -586,7 +588,7 @@ print(final_model_evaluation)
 
 write.csv(
   final_model_evaluation,
-  "Member4_Final_Output/Model_Evaluation.csv",
+  "outputs/Member4_Final_Output/Model_Evaluation.csv",
   row.names = FALSE
 )
 
@@ -596,7 +598,7 @@ write.csv(
 # ------------------------------------------------------------
 
 png(
-  "Member4_Final_Output/Log_Elbow_Plot.png",
+  "outputs/Member4_Final_Output/Log_Elbow_Plot.png",
   width = 1200,
   height = 800
 )
@@ -623,7 +625,7 @@ dev.off()
 # ------------------------------------------------------------
 
 png(
-  "Member4_Final_Output/Log_Silhouette_Plot.png",
+  "outputs/Member4_Final_Output/Log_Silhouette_Plot.png",
   width = 1200,
   height = 800
 )
@@ -650,7 +652,7 @@ dev.off()
 # ------------------------------------------------------------
 
 png(
-  "Member4_Final_Output/Final_Cluster_Plot.png",
+  "outputs/Member4_Final_Output/Final_Cluster_Plot.png",
   width = 1200,
   height = 900
 )
@@ -673,7 +675,7 @@ dev.off()
 # ------------------------------------------------------------
 
 png(
-  "Member4_Final_Output/Final_Silhouette_Plot.png",
+  "outputs/Member4_Final_Output/Final_Silhouette_Plot.png",
   width = 1200,
   height = 900
 )
@@ -682,6 +684,12 @@ print(fviz_silhouette(sil_log_3))
 
 dev.off()
 
+# Save silhouette results
+write.csv(
+  silhouette_results,
+  "outputs/Member4_Final_Output/Silhouette_Results.csv",
+  row.names = FALSE
+)
 
 # ------------------------------------------------------------
 # 9. Completion message
@@ -692,42 +700,8 @@ cat("MEMBER 4 OUTPUT GENERATION COMPLETED\n")
 cat("====================================\n")
 
 cat("\nAll final files saved in:\n")
-cat("Member4_Final_Output\n")
-
-exists("rfm_data")
-exists("rfm_scaled")
-exists("rfm_distance")
-exists("kmeans_3")
-exists("kmeans_4")
-
-exists("rfm_scaled_log")
-exists("rfm_distance_log")
-exists("kmeans_log_3")
-exists("kmeans_log_4")
-exists("sil_log_3")
-exists("sil_log_4")
-
-list.files("Member4_Final_Output")
+cat("outputs/Member4_Final_Output\n")
 
 final_cluster_profiles
 final_cluster_counts
 final_model_evaluation
-
-write.csv(
-  silhouette_results,
-  "Member4_Final_Output/Silhouette_Results.csv",
-  row.names = FALSE
-)
-file.exists("Member4_Final_Output/Silhouette_Results.csv")
-
-getwd()
-
-dir.create(
-  "outputs/Member4_Final_Output",
-  recursive = TRUE,
-  showWarnings = FALSE
-)
-
-list.files("outputs/Member4_Final_Output")
-
-file.exists("outputs/Member4_Final_Output/Silhouette_Results.csv")
