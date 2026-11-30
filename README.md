@@ -17,13 +17,28 @@ Obtain `retail_cleaned.csv` from the project team and put it in `data/`. The sou
 
 ## Member 2 - RFM Feature Engineering
 
-The RFM analysis calculates:
+### Running the RFM Analysis
 
-- Recency
-- Frequency
-- Monetary
+1. Open the project in RStudio.
+2. Make sure `retail_cleaned.csv` is available inside the `data/` folder.
+3. Install the required packages once:
 
-The analysis produces one RFM record per customer.
+```r
+install.packages(c("readr", "dplyr"))
+```
+
+4. Run the RFM script from the repository root:
+
+```r
+source("scripts/02_rfm_analysis.R")
+```
+
+5. The generated customer-level RFM output will be saved to:
+
+`data/customer_rfm.csv`
+
+The output contains one record per customer with Recency, Frequency, and Monetary values.
+
 
 ## Requirements
 
