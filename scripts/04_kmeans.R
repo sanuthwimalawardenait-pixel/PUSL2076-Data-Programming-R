@@ -4,7 +4,7 @@ library(factoextra)
 library(cluster)
 
 #Import customer RFM data set
-rfm_data <- read.csv("customer_rfm.csv")
+rfm_data <- read.csv(file.path("data", "customer_rfm.csv"))
 
 #Inspect data set
 head(rfm_data)

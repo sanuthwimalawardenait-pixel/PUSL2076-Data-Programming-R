@@ -1,2 +1,1 @@
-# PUSL2076-Data-Programming-R
-Group project for PUSL2076 – Data Programming in R. Customer segmentation using K-means clustering and market basket analysis using Apriori.
+cat: /Users/sswbs/Documents/Codex/2026-11-29/if-x20/tmp/repo_clean/README.md: No such file or directory
