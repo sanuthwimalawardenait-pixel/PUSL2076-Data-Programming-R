@@ -22,7 +22,7 @@ summary(raw)
 names(raw)
 glimpse(raw)
 
-# Store quantities as whole numbers  and customer IDs asa text
+# Store quantities as integers and customer IDs as text.
 raw$Quantity <- as.integer(raw$Quantity)
 raw$CustomerID <- as.character(raw$CustomerID)
 class(raw$CustomerID)
@@ -33,7 +33,7 @@ sum(is.na(raw))
 colSums(is.na(raw))
 clean <- raw
 
-# Use the invoice number  for find  missing customer IDs
+# Label missing customer IDs by invoice so they can be excluded later.
 needs_c_id <- is.na(clean$CustomerID) & !is.na(clean$InvoiceNo)
 clean$CustomerID[needs_c_id] <- paste0("UNKNOWN_", clean$InvoiceNo[needs_c_id])
 head(clean[needs_c_id, c("InvoiceNo", "CustomerID")])
@@ -84,8 +84,8 @@ product_data_filled <- select(product_data_filled, -KnownDescription)
 sum(is.na(product_data$Description))
 sum(is.na(product_data_filled$Description))
 
-# Keep purchases with a known customer a positive quantity and a positive price
-# Invoice numbers starting with C are cancellations, so exclude them
+# Keep purchases with known customers, positive quantities and positive prices.
+# Invoice numbers starting with C indicate cancellations.
 purchases <- filter(
   product_data_filled,
   !is.na(CustomerID),
@@ -102,7 +102,7 @@ purchases$Total <- purchases$UnitPrice * purchases$Quantity
 colSums(is.na(purchases))
 class(purchases$Total)
 
-# Look at the 100 rows with the largest quantities.
+# Inspect large quantities before excluding two unusually large purchase lines.
 head(purchases[order(purchases$Quantity, decreasing = TRUE), ], 100)
 purchases <- purchases[!(
   (purchases$InvoiceNo == "581483" & purchases$StockCode == "23843") |

@@ -1,4 +1,4 @@
-# 1.Load required packages and import data
+# 1. Load required packages and import data
 library(dplyr)
 library(factoextra)
 library(ggplot2)
@@ -21,19 +21,15 @@ if (!all(vapply(rfm_data[rfm_columns], is.numeric, logical(1))) ||
   stop("RFM values must be finite numbers and Monetary must be positive for log10.")
 }
 
-# Inspect data set
 head(rfm_data)
 
-# Check dimensions
 dim(rfm_data)
 
-# Check column names
 colnames(rfm_data)
 
-# Check data structure
 str(rfm_data)
 
-# 2.Prepare RFM data for K-means
+# 2. Prepare RFM data for K-means
 
 # Select numeric RFM variables
 rfm_numeric <- rfm_data[, c(
@@ -52,7 +48,7 @@ head(rfm_scaled)
 colMeans(rfm_scaled)
 apply(rfm_scaled, 2, sd)
 
-# 3.Check data quality
+# 3. Check data quality
 
 # Missing values
 colSums(is.na(rfm_data))
@@ -78,7 +74,7 @@ if (interactive()) {
   )
 }
 
-# 4.Determine optimal number of clusters - Elbow Method
+# 4. Determine optimal number of clusters - Elbow Method
 
 set.seed(123)
 
@@ -96,7 +92,7 @@ elbow_plot <- fviz_nbclust(
 
 if (interactive()) print(elbow_plot)
 
-# 5.Determine optimal number of clusters - Silhouette Method
+# 5. Determine optimal number of clusters - Silhouette Method
 
 silhouette_plot <- fviz_nbclust(
   rfm_scaled,
@@ -112,7 +108,7 @@ silhouette_plot <- fviz_nbclust(
 
 if (interactive()) print(silhouette_plot)
 
-# 6.Calculate numerical silhouette scores
+# 6. Calculate numerical silhouette scores
 
 # Calculate distance matrix once
 rfm_distance <- dist(rfm_scaled)
@@ -143,7 +139,7 @@ silhouette_results <- data.frame(
 
 print(silhouette_results)
 
-# 7.Inspect K = 2 solution
+# 7. Inspect K = 2 solution
 
 set.seed(123)
 
@@ -169,7 +165,7 @@ print(aggregate(
 cat("\nK = 2 Customer Counts\n")
 print(table(rfm_k2$Cluster))
 
-# 8.Inspect K = 3 and K = 4 solutions
+# 8. Inspect K = 3 and K = 4 solutions
 
 # K = 3
 set.seed(123)
@@ -218,7 +214,7 @@ print(aggregate(
 cat("\nK = 4 Customer Counts\n")
 print(table(rfm_k4$Cluster))
 
-# 9.Compare K = 3 and K = 4 model quality
+# 9. Compare K = 3 and K = 4 model quality
 
 model_comparison <- data.frame(
 
@@ -270,7 +266,6 @@ sil_k4 <- silhouette(
   rfm_distance
 )
 
-# Display silhouette summary
 summary(sil_k4)
 
 # Check average silhouette width per cluster
@@ -293,7 +288,6 @@ sil_k3 <- silhouette(
   rfm_distance
 )
 
-# Display silhouette summary
 summary(sil_k3)
 
 # Check average silhouette width per cluster
@@ -467,17 +461,16 @@ log_k3_summary <- aggregate(
 
 print(log_k3_summary)
 
-# FINAL OUTPUT GENERATION - MEMBER 4
+# Save Member 4 results
 # Selected Model: Log-transformed K-means (K = 3)
 
-# Create output folder
 dir.create(
   "outputs/Member4_Final_Output",
   recursive = TRUE,
   showWarnings = FALSE
 )
 
-# 1.Final customer cluster assignments
+# 1. Final customer cluster assignments
 
 final_customer_segments <- rfm_data
 
@@ -489,7 +482,7 @@ write.csv(
   row.names = FALSE
 )
 
-# 2.Final cluster profile summary
+# 2. Final cluster profile summary
 
 final_cluster_profiles <- aggregate(
   final_customer_segments[, c(
@@ -509,7 +502,7 @@ write.csv(
   row.names = FALSE
 )
 
-# 3.Final customer counts and percentages
+# 3. Final customer counts and percentages
 
 final_cluster_counts <- as.data.frame(
   table(final_customer_segments$Cluster)
@@ -534,7 +527,7 @@ write.csv(
   row.names = FALSE
 )
 
-# 4.Final model evaluation
+# 4. Final model evaluation
 
 final_model_evaluation <- data.frame(
   Model = c("Log K = 3", "Log K = 4"),
@@ -552,7 +545,7 @@ write.csv(
   row.names = FALSE
 )
 
-# 5.Save Elbow Method graph
+# 5. Save Elbow Method graph
 
 png(
   "outputs/Member4_Final_Output/Log_Elbow_Plot.png",
@@ -576,7 +569,7 @@ print(
 
 dev.off()
 
-# 6.Save Silhouette Method graph
+# 6. Save Silhouette Method graph
 
 png(
   "outputs/Member4_Final_Output/Log_Silhouette_Plot.png",
@@ -600,7 +593,7 @@ print(
 
 dev.off()
 
-# 7.Save final customer segmentation graph
+# 7. Save final customer segmentation graph
 
 png(
   "outputs/Member4_Final_Output/Final_Cluster_Plot.png",
@@ -620,7 +613,7 @@ print(
 
 dev.off()
 
-# 8.Save final silhouette graph
+# 8. Save final silhouette graph
 
 png(
   "outputs/Member4_Final_Output/Final_Silhouette_Plot.png",
@@ -639,7 +632,7 @@ write.csv(
   row.names = FALSE
 )
 
-# 9.Completion message
+# 9. Completion message
 
 cat("\nOUTPUT GENERATION COMPLETED\n")
 
