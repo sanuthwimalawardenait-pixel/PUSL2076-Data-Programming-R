@@ -3,7 +3,7 @@ library(tidyverse)
 library(readxl)
 
 # Load the data (exel file) and check the data before cleaning.
-raw <- read_excel("C:\\Users\\User\\Desktop\\R project\\Online Retail_.xlsx")
+raw <- read_excel(file.path("data", "Online Retail_.xlsx"))
 view(raw)
 summary(raw)
 names(raw)
@@ -120,6 +120,6 @@ sum(
 # Save the cleaned data as a CSV 
 final_cleaned<- purchases
 view(final_cleaned)
-write.csv(final_cleaned,"retail_cleaned.csv",row.names = FALSE)
+write.csv(final_cleaned, file.path("data", "retail_cleaned.csv"), row.names = FALSE)
 # Show the folder where the CSV was saved
 getwd()
