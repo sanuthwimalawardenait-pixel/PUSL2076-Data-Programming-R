@@ -39,11 +39,11 @@ same_rows <- filter(same_rows, n() > 1)
 same_rows <- ungroup(same_rows)
 same_rows <- arrange(same_rows, InvoiceNo, StockCode, InvoiceDate)
 
-View(same_rows)
+view(same_rows)
 
 clean_duplicates <- distinct(clean, InvoiceNo, StockCode, InvoiceDate, .keep_all = TRUE)
 
-View(clean_duplicates)
+view(clean_duplicates)
 nrow(clean) - nrow(clean_duplicates)
 
 unique(clean$Description)
@@ -65,7 +65,7 @@ description_lookup <- group_by(description_lookup, Description)
 description_lookup <- filter(description_lookup, n() == 1)
 description_lookup <- ungroup(description_lookup)
 
-View(description_lookup)
+view(description_lookup)
 
 # Build a lookup for stock codes that have exactly one known description.
 stock_lookup  <- filter(product_data, !is.na(Description))
@@ -96,11 +96,11 @@ purchases <- filter(
   UnitPrice > 0)
 
 nrow(purchases)
-View(purchases)
+view(purchases)
 
 # Calculate the total for each invoice line.
 purchases$Total <- purchases$UnitPrice * purchases$Quantity
-View(purchases)
+view(purchases)
 
 colSums(is.na(purchases))
 class(purchases$Total)
