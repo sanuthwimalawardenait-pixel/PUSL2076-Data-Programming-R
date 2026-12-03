@@ -13,7 +13,9 @@ A group project analysing the online retail transactions dataset through sales v
 
 ## Data setup
 
-Obtain `retail_cleaned.csv` from the project team and put it in `data/`. The source dataset is kept locally and is not committed to Git.
+To use the prepared dataset, download [`data/retail_cleaned.zip`](data/retail_cleaned.zip) from GitHub and extract `retail_cleaned.csv` into the project’s `data/` folder. The analysis scripts expect `data/retail_cleaned.csv`.
+
+To regenerate the CSV, place the raw workbook at `data/Online Retail_.xlsx`. From the project root, run `Rscript scripts/01_data_cleaning.R` with `tidyverse` and `readxl` installed. The script writes `data/retail_cleaned.csv`. The raw workbook stays local.
 
 ## Member 2 - RFM Feature Engineering
 
