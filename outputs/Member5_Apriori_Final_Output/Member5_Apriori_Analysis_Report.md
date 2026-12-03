@@ -12,7 +12,7 @@ The script reads the cleaned retail transaction file, `retail_cleaned.csv`. It r
 
 The saved run contains **18,400 invoice baskets**. Apriori was run with minimum support of **1%**, minimum confidence of **30%**, and a minimum rule length of two items. At this basket count, a 1% support threshold means a pattern must occur in at least **184 invoices**. After sorting by lift and removing redundant rules and rules with lift of 1 or less, **593 rules** remained.
 
-The cleaned input file is not included in the repository. To rerun the analysis, place it where the script can find it or set the `RETAIL_CSV` environment variable to its path. Run `scripts/05_apriori.R` from the repository root with the required R packages installed. Results are written to `outputs/Member5_Apriori_Final_Output/`.
+The cleaned data is packaged in [data/retail_cleaned.zip](../../data/retail_cleaned.zip). Apriori can read that archive directly. You can also extract the CSV into `data/` or set `RETAIL_CSV` to its path. Run `scripts/05_apriori.R` from the repository root with the required R packages installed. Results are written to `outputs/Member5_Apriori_Final_Output/`.
 
 ### Main findings
 

@@ -12,6 +12,10 @@
 data/retail_cleaned.csv
 retail_cleaned.csv
 *.zip
+!data/retail_cleaned.zip
+/data/Online Retail_.xlsx
+Rplots.pdf
+.env
 
 # macOS and editor files
 .DS_Store

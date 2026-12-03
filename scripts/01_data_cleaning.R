@@ -1,10 +1,23 @@
-# Load tidyverse and readxl 
-library(tidyverse)
-library(readxl)
+# Member 1: clean the online retail workbook from the repository root.
+suppressPackageStartupMessages({
+  library(dplyr)
+  library(readxl)
+})
 
-# Load the data (exel file) and check the data before cleaning.
-raw <- read_excel(file.path("data", "Online Retail_.xlsx"))
-view(raw)
+input_path <- file.path("data", "Online Retail_.xlsx")
+if (!file.exists(input_path)) {
+  stop("Place the raw workbook at ", input_path, " before running the cleaning script.")
+}
+
+raw <- read_excel(input_path)
+required_columns <- c("InvoiceNo", "StockCode", "Description", "Quantity",
+                      "InvoiceDate", "UnitPrice", "CustomerID", "Country")
+missing_columns <- setdiff(required_columns, names(raw))
+if (length(missing_columns)) {
+  stop("Required columns are missing: ", paste(missing_columns, collapse = ", "))
+}
+raw$InvoiceNo <- as.character(raw$InvoiceNo)
+raw$StockCode <- as.character(raw$StockCode)
 summary(raw)
 names(raw)
 glimpse(raw)
@@ -19,8 +32,6 @@ class(raw$Quantity)
 sum(is.na(raw))
 colSums(is.na(raw))
 clean <- raw
-view(clean)
-view(raw)
 
 # Use the invoice number  for find  missing customer IDs
 needs_c_id <- is.na(clean$CustomerID) & !is.na(clean$InvoiceNo)
@@ -30,7 +41,7 @@ head(clean[needs_c_id, c("InvoiceNo", "CustomerID")])
 
 # Recheck missing values and look at exact duplicate rows
 colSums(is.na(clean))
-sum(duplicated(clean))
+message("Exact duplicate rows before deduplication: ", sum(duplicated(clean)))
 head(clean[duplicated(clean), ])
 
 # Inspect rows with the same invoice number, stock code, and invoice date
@@ -39,12 +50,10 @@ same_rows <- filter(same_rows, n() > 1)
 same_rows <- ungroup(same_rows)
 same_rows <- arrange(same_rows, InvoiceNo, StockCode, InvoiceDate)
 
-view(same_rows)
 
 clean_duplicates <- distinct(clean, InvoiceNo, StockCode, InvoiceDate, .keep_all = TRUE)
 
-view(clean_duplicates)
-nrow(clean) - nrow(clean_duplicates)
+message("Rows removed by invoice, stock code and date: ", nrow(clean) - nrow(clean_duplicates))
 
 unique(clean$Description)
 unique(clean$StockCode)
@@ -55,17 +64,7 @@ remove_codes <- c(
   "D", "S", "BANK CHARGES", "AMAZONFEE", "CRUK", "B")
 
 product_data <- filter(clean_duplicates, !(StockCode %in% remove_codes))
-view(product_data)
 nrow(clean_duplicates) - nrow(product_data)
-
-# Find descriptions that are linked to exactly one stock code
-description_lookup <- filter(product_data, !is.na(Description))
-description_lookup <- distinct(description_lookup, Description, StockCode)
-description_lookup <- group_by(description_lookup, Description)
-description_lookup <- filter(description_lookup, n() == 1)
-description_lookup <- ungroup(description_lookup)
-
-view(description_lookup)
 
 # Build a lookup for stock codes that have exactly one known description.
 stock_lookup  <- filter(product_data, !is.na(Description))
@@ -96,11 +95,9 @@ purchases <- filter(
   UnitPrice > 0)
 
 nrow(purchases)
-view(purchases)
 
 # Calculate the total for each invoice line.
 purchases$Total <- purchases$UnitPrice * purchases$Quantity
-view(purchases)
 
 colSums(is.na(purchases))
 class(purchases$Total)
@@ -117,9 +114,7 @@ sum(
     (purchases$InvoiceNo == "541431" & purchases$StockCode == "23166")
 )
 
-# Save the cleaned data as a CSV 
-final_cleaned<- purchases
-view(final_cleaned)
-write.csv(final_cleaned, file.path("data", "retail_cleaned.csv"), row.names = FALSE)
-# Show the folder where the CSV was saved
-getwd()
+# Save the cleaned data as a CSV
+output_path <- file.path("data", "retail_cleaned.csv")
+write.csv(purchases, output_path, row.names = FALSE)
+message("Saved ", nrow(purchases), " rows to ", output_path)

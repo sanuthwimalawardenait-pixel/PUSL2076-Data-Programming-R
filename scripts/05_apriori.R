@@ -12,7 +12,7 @@ suppressPackageStartupMessages({
 csv_override <- Sys.getenv("RETAIL_CSV", unset = "")
 zip_override <- Sys.getenv("RETAIL_ZIP", unset = "")
 
-csv_candidates <- c(csv_override, "retail_cleaned.csv", "data/retail_cleaned.csv",
+csv_candidates <- c(csv_override, "data/retail_cleaned.csv", "retail_cleaned.csv",
                     "retail_project/retail_cleaned.csv")
 csv_candidates <- csv_candidates[nzchar(csv_candidates)]
 existing_csv <- csv_candidates[file.exists(csv_candidates)]
@@ -22,18 +22,23 @@ if (length(existing_csv) > 0) {
   retail <- read_csv(csv_path, show_col_types = FALSE)
   message("Reading cleaned data from: ", csv_path)
 } else {
-  zip_candidates <- c(zip_override, "retail_project.zip.zip", "../retail_project.zip.zip")
+  zip_candidates <- c(zip_override, "data/retail_cleaned.zip",
+                      "retail_project.zip.zip", "../retail_project.zip.zip")
   zip_candidates <- zip_candidates[nzchar(zip_candidates)]
   existing_zip <- zip_candidates[file.exists(zip_candidates)]
   if (length(existing_zip) == 0) {
-    stop("Could not find retail_cleaned.csv or retail_project.zip.zip. Set RETAIL_CSV or RETAIL_ZIP.")
+    stop("Could not find the cleaned data. See data/README.md or set RETAIL_CSV or RETAIL_ZIP.")
   }
   zip_path <- existing_zip[1]
   zip_entries <- unzip(zip_path, list = TRUE)$Name
   matching_csv <- zip_entries[grepl("(^|/)retail_cleaned\\.csv$", zip_entries)]
   if (length(matching_csv) == 0) stop("The ZIP archive does not contain retail_cleaned.csv.")
   csv_entry <- matching_csv[1]
-  retail <- read_csv(unz(zip_path, csv_entry), show_col_types = FALSE)
+  csv_connection <- unz(zip_path, csv_entry, open = "rb")
+  retail <- tryCatch(
+    read_csv(csv_connection, show_col_types = FALSE),
+    finally = close(csv_connection)
+  )
   message("Reading cleaned data from: ", zip_path, " :: ", csv_entry)
 }
 
